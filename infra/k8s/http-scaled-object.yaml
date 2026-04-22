@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: quizzical-dubinsky-a72e6479d0-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-2-backstractelb-6a572e-coll-502de277e14245a3ab0cce63b3768193/ # e.g. /infallible-naveen-... quizzical-dubinsky-a72e6479d0/
+  scaleTargetRef:
+    name: quizzical-dubinsky-a72e6479d0-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: quizzical-dubinsky-a72e6479d0-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
